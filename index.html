@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>檸檬書房 · 秘書長系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#F6C945;
+  --yellow-deep:#EFBE3F;
+  --yellow-dark:#D9A32B;
+  --cream:#F3ECC0;
+  --cream-light:#FAF6E4;
+  --blue:#A8CFE0;
+  --ink:#33322B;
+  --ink-soft:#5C5A4E;
+  --white:#FFFDF5;
+  --shadow:rgba(120,95,20,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Zen Maru Gothic","Noto Serif TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  background:var(--cream-light);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ───────── header ───────── */
+header{
+  position:relative;
+  background:var(--blue);
+  padding:26px 20px 18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='150' viewBox='0 0 160 150'%3E%3Crect width='160' height='150' fill='%23A8CFE0'/%3E%3Cdefs%3E%3Cpath id='lm' d='M40 8 C58 8 72 26 72 50 C72 74 58 92 40 92 C22 92 8 74 8 50 C8 26 22 8 40 8 Z'/%3E%3Cpattern id='dots' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='3' cy='3' r='1.6' fill='%23ffffff'/%3E%3C/pattern%3E%3Cpattern id='str' width='7' height='7' patternUnits='userSpaceOnUse'%3E%3Crect width='1.4' height='7' fill='%23ffffff' opacity='.75'/%3E%3C/pattern%3E%3C/defs%3E%3Cg%3E%3Cuse href='%23lm' x='0' y='0' fill='%23F3ECC0'/%3E%3Cuse href='%23lm' x='0' y='0' fill='url(%23str)' opacity='.5'/%3E%3C/g%3E%3Cuse href='%23lm' x='80' y='0' fill='%23F6C945'/%3E%3Cg%3E%3Cuse href='%23lm' x='40' y='72' fill='%23F6C945'/%3E%3Cuse href='%23lm' x='40' y='72' fill='url(%23dots)'/%3E%3C/g%3E%3Cuse href='%23lm' x='-40' y='72' fill='%23F3ECC0'/%3E%3Cuse href='%23lm' x='120' y='72' fill='%23F3ECC0'/%3E%3C/svg%3E");
+  background-size:190px auto;
+}
+.head-card{
+  background:var(--yellow);
+  border-radius:14px;
+  padding:16px 18px 14px;
+  max-width:760px;margin:0 auto;
+  box-shadow:0 6px 18px var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.head-title h1{
+  font-family:"Noto Serif TC",serif;
+  font-size:24px;letter-spacing:8px;font-weight:700;
+}
+.head-title .en{
+  font-family:"Noto Serif TC",serif;
+  font-size:11px;letter-spacing:5px;margin-top:4px;color:var(--ink-soft);
+  text-transform:uppercase;
+}
+.stamp{
+  width:52px;height:52px;flex:none;
+  border:2px solid var(--ink);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;
+  letter-spacing:2px;line-height:1.2;text-align:center;
+  transform:rotate(-6deg);
+  color:var(--ink);
+}
+.search-wrap{max-width:760px;margin:14px auto 0}
+.search-wrap input{
+  width:100%;border:none;border-radius:999px;
+  padding:11px 20px;font-size:15px;font-family:inherit;
+  background:var(--white);color:var(--ink);
+  box-shadow:0 3px 10px rgba(80,70,20,.15);
+  outline:none;
+}
+.search-wrap input::placeholder{color:#B5AE8F}
+.search-results{
+  max-width:760px;margin:12px auto 0;
+  background:var(--white);border-radius:14px;
+  box-shadow:0 4px 14px rgba(80,70,20,.15);
+  overflow:hidden;display:none;
+}
+.search-results.show{display:block}
+.search-results .sr-head{font-size:11px;letter-spacing:2px;color:#A79F7E;padding:10px 16px 2px}
+.search-results .item{box-shadow:none;border-radius:0;margin:0;border-bottom:1px solid rgba(217,163,43,.18)}
+
+/* ───────── 主體 ───────── */
+main{max-width:820px;margin:0 auto;padding:22px 14px 60px}
+
+/* 釘選書籤區 */
+.pins{
+  background:var(--white);
+  border:2px dashed rgba(217,163,43,.55);
+  border-radius:16px;
+  padding:12px 12px 6px;
+  margin-bottom:24px;
+  display:none;
+}
+.pins.show{display:block}
+.pins .pins-head{
+  font-size:12px;font-weight:700;letter-spacing:3px;color:var(--ink-soft);
+  padding:0 4px 8px;
+}
+.pins .item{background:var(--cream-light)}
+
+/* 秘書層 */
+.sec-head{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 8px 12px;margin-top:8px;
+}
+.sec-head .badge{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  background:var(--ink);color:var(--yellow);
+  font-family:"Noto Serif TC",serif;font-weight:700;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+}
+.sec-head .zh{font-size:19px;font-weight:700;letter-spacing:4px}
+.sec-head .en{font-family:"Noto Serif TC",serif;font-size:10px;letter-spacing:3px;color:var(--ink-soft);text-transform:uppercase;margin-top:3px}
+
+/* 圖例 */
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px 14px;
+  padding:0 8px 12px;
+  font-size:11px;color:var(--ink-soft);letter-spacing:1px;
+  align-items:center;
+}
+.legend .sw{
+  display:inline-block;width:14px;height:14px;border-radius:4px;
+  vertical-align:-2px;margin-right:5px;
+  box-shadow:inset -1px 0 2px rgba(0,0,0,.08);
+}
+.legend span{white-space:nowrap}
+
+.shelf{margin-bottom:24px}
+.shelf-label{
+  display:flex;align-items:baseline;gap:10px;
+  padding:0 8px 10px;
+}
+.shelf-label .zh{font-size:15px;font-weight:700;letter-spacing:3px}
+.shelf-label .en{font-family:"Noto Serif TC",serif;font-size:10px;letter-spacing:3px;color:var(--ink-soft);text-transform:uppercase}
+.shelf-row{
+  position:relative;
+  display:flex;align-items:flex-end;gap:7px;
+  overflow-x:auto;overflow-y:hidden;
+  padding:18px 14px 0;
+  min-height:196px;
+  scrollbar-width:thin;
+  background:linear-gradient(180deg,rgba(246,201,69,.10),rgba(246,201,69,.18));
+  border-radius:10px 10px 0 0;
+}
+.shelf-board{
+  height:14px;border-radius:4px;
+  background:linear-gradient(180deg,var(--yellow-deep),var(--yellow-dark));
+  box-shadow:0 5px 12px var(--shadow);
+  margin:0 2px;
+}
+
+/* 書背 */
+.book{
+  flex:none;
+  width:58px;
+  border:none;cursor:pointer;
+  border-radius:5px 5px 2px 2px;
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;
+  padding:10px 4px 8px;
+  font-family:inherit;color:var(--ink);
+  box-shadow:inset -4px 0 6px rgba(0,0,0,.08), inset 2px 0 3px rgba(255,255,255,.35), 0 2px 5px var(--shadow);
+  transition:transform .18s ease;
+}
+.book:active{transform:translateY(-6px)}
+@media(hover:hover){.book:hover{transform:translateY(-8px)}}
+.book .num{
+  font-family:"Noto Serif TC",serif;font-size:10px;font-weight:700;
+  width:20px;height:20px;border-radius:50%;
+  border:1.5px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:8px;opacity:.85;
+}
+.book .t{
+  font-size:14px;font-weight:700;
+  line-height:1.28;text-align:center;
+  flex:1;display:flex;align-items:center;justify-content:center;
+}
+.book .s{
+  font-size:9px;color:inherit;opacity:.7;
+  line-height:1.35;text-align:center;
+  margin-top:6px;max-height:62px;overflow:hidden;
+}
+/* 花色＝狀態 */
+.bk-dots{background:var(--yellow);background-image:radial-gradient(#fff 1.5px,transparent 1.6px);background-size:11px 11px}
+.bk-dots2{background:var(--yellow-deep);background-image:radial-gradient(#fff 1.5px,transparent 1.6px);background-size:12px 12px}
+.bk-stripe{background:var(--cream);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 1.5px,transparent 1.5px 7px)}
+.bk-stripe2{background:var(--yellow);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 1.5px,transparent 1.5px 7px)}
+.bk-blue{background:var(--blue)}
+/* 素面＝資料工具書 */
+.bk-plain-y{background:var(--yellow)}
+.bk-plain-c{background:var(--cream)}
+.h1x{height:168px}.h2x{height:158px}.h3x{height:174px}.h4x{height:150px}
+
+/* 佔位空層 */
+.ghost-row .book{
+  background:transparent;
+  border:2px dashed rgba(92,90,78,.30);
+  box-shadow:none;color:rgba(92,90,78,.45);
+  cursor:default;
+}
+.ghost-row .book:active,.ghost-row .book:hover{transform:none}
+.ghost-note{
+  align-self:center;margin:0 auto;
+  font-size:12px;letter-spacing:3px;color:rgba(92,90,78,.5);
+  padding-bottom:38px;
+}
+
+/* ───────── 書本目錄 ───────── */
+.overlay{
+  position:fixed;inset:0;z-index:50;
+  background:rgba(51,50,43,.45);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.overlay.show{display:flex}
+.bookpage{
+  background:var(--cream-light);
+  width:100%;max-width:640px;
+  max-height:92dvh;
+  border-radius:22px 22px 0 0;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  animation:up .25s ease;
+}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.bp-head{
+  padding:20px 20px 14px;
+  position:relative;
+  border-bottom:2px dashed rgba(217,163,43,.5);
+  background:
+    radial-gradient(circle at 92% 20%, rgba(168,207,224,.35) 0 46px, transparent 47px),
+    var(--yellow);
+}
+.bp-head .kicker{font-size:10px;letter-spacing:4px;color:var(--ink-soft);text-transform:uppercase;font-family:"Noto Serif TC",serif}
+.bp-head h2{font-family:"Noto Serif TC",serif;font-size:21px;letter-spacing:4px;margin-top:4px}
+.bp-head .sub{font-size:12px;color:var(--ink-soft);margin-top:4px;letter-spacing:1px}
+.bp-head .st-badge{
+  display:inline-block;font-size:11px;letter-spacing:2px;
+  border:1.5px solid var(--ink);border-radius:999px;
+  padding:2px 10px;margin-left:6px;vertical-align:1px;
+}
+.bp-head .drive-link{
+  display:inline-block;margin-top:10px;
+  font-size:12px;letter-spacing:1px;
+  background:var(--white);border-radius:999px;
+  padding:6px 14px;color:var(--ink);text-decoration:none;
+  box-shadow:0 2px 6px rgba(80,70,20,.18);
+}
+.bp-close{
+  position:absolute;top:14px;right:14px;
+  width:34px;height:34px;border-radius:50%;
+  border:none;background:var(--white);color:var(--ink);
+  font-size:16px;cursor:pointer;
+  box-shadow:0 2px 6px rgba(80,70,20,.2);
+}
+.bp-body{overflow-y:auto;padding:10px 16px 30px;-webkit-overflow-scrolling:touch}
+.group{margin-top:16px}
+.group-name{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:3px;color:var(--ink-soft);
+  padding:0 4px 8px;
+}
+.group-name::after{content:"";flex:1;height:1px;background:rgba(217,163,43,.45)}
+
+/* 檔案列 */
+.item{
+  width:100%;text-align:left;
+  display:flex;align-items:center;gap:10px;
+  background:var(--white);
+  border:none;border-radius:12px;
+  padding:11px 12px;margin-bottom:7px;
+  font-family:inherit;font-size:14px;color:var(--ink);
+  cursor:pointer;
+  box-shadow:0 1px 4px rgba(80,70,20,.10);
+}
+.item:active{background:var(--cream)}
+.item .ico{
+  flex:none;width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  font-family:"Noto Serif TC",serif;
+}
+.item .meta{flex:1;min-width:0}
+.item .meta .n{font-weight:500;line-height:1.35;word-break:break-all}
+.item .meta .d{display:block;font-size:11px;color:#A79F7E;margin-top:2px;letter-spacing:1px}
+.item .pin{
+  flex:none;border:none;background:none;cursor:pointer;
+  font-size:17px;line-height:1;padding:6px;
+  color:#D8CFA8;font-family:inherit;
+}
+.item .pin.on{color:#E8A93C}
+.item .go{flex:none;font-size:12px;color:#C9A63A}
+.ico-doc{background:var(--blue);color:#fff}
+.ico-sheet{background:#B8CF8E;color:#fff}
+.ico-slide{background:#F0B25C;color:#fff}
+.ico-pdf{background:#E29A8D;color:#fff}
+.ico-file{background:var(--cream);color:var(--ink-soft)}
+.ico-audio{background:#D8C7E8;color:#7C6798}
+.ico-video{background:#9FB8D8;color:#fff}
+.ico-img{background:#F3D9A4;color:#A5823C}
+.ico-folder{background:var(--yellow);color:var(--ink)}
+.empty-note{font-size:13px;color:#A79F7E;padding:14px 6px;letter-spacing:1px}
+
+/* ───────── 閱讀器 ───────── */
+.viewer{
+  position:fixed;inset:0;z-index:60;background:var(--cream-light);
+  display:none;flex-direction:column;
+}
+.viewer.show{display:flex}
+.v-bar{
+  background:var(--yellow);
+  padding:calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.v-bar button{
+  flex:none;border:none;background:var(--white);
+  width:34px;height:34px;border-radius:50%;
+  font-size:15px;color:var(--ink);cursor:pointer;
+  box-shadow:0 2px 5px rgba(80,70,20,.18);
+}
+.v-bar .vt{
+  flex:1;min-width:0;font-size:14px;font-weight:700;letter-spacing:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.v-bar a{
+  flex:none;font-size:12px;text-decoration:none;color:var(--ink);
+  background:var(--white);border-radius:999px;padding:8px 13px;
+  letter-spacing:1px;box-shadow:0 2px 5px rgba(80,70,20,.18);
+}
+.viewer iframe{flex:1;border:none;width:100%;background:#fff}
+
+footer{
+  text-align:center;padding:10px 20px 46px;color:#B5AE8F;
+  font-family:"Noto Serif TC",serif;font-size:10px;letter-spacing:3px;
+}
+footer .mark{font-size:13px;letter-spacing:2px;margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-card">
+    <div class="head-title">
+      <h1>檸檬書房</h1>
+      <div class="en">Celeste · Secretary Bookshelf</div>
+    </div>
+    <div class="stamp">秘書<br>書房</div>
+  </div>
+  <div class="search-wrap">
+    <input id="searchBox" type="search" placeholder="搜尋資料，例如：蘇昭龍、腳本、排程…">
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</header>
+
+<main id="main">
+  <div class="pins" id="pinsBox">
+    <div class="pins-head">📌 釘選書籤</div>
+    <div id="pinsBody"></div>
+  </div>
+  <div id="shelves"></div>
+</main>
+
+<footer>
+  <div class="mark">檸檬書房</div>
+  tiny but warm happiness
+</footer>
+
+<!-- 書本目錄 -->
+<div class="overlay" id="overlay">
+  <div class="bookpage">
+    <div class="bp-head">
+      <div class="kicker" id="bpKicker"></div>
+      <h2 id="bpTitle"></h2>
+      <div class="sub"><span id="bpSub"></span><span class="st-badge" id="bpSt" style="display:none"></span></div>
+      <a class="drive-link" id="bpDrive" href="#" target="_blank" rel="noopener">📂 在 Google Drive 開啟整本</a>
+      <button class="bp-close" id="bpClose">✕</button>
+    </div>
+    <div class="bp-body" id="bpBody"></div>
+  </div>
+</div>
+
+<!-- 閱讀器 -->
+<div class="viewer" id="viewer">
+  <div class="v-bar">
+    <button id="vBack">←</button>
+    <div class="vt" id="vTitle"></div>
+    <a id="vOpen" href="#" target="_blank" rel="noopener">開啟原檔</a>
+  </div>
+  <iframe id="vFrame" allow="autoplay" referrerpolicy="no-referrer"></iframe>
+</div>
+
+<script>
+/* ============ 資料 ============ */
+/* st: active=進行中(點點) closed=已結案(條紋) paused=暫停(素面藍) */
+const STATUS={active:"進行中",closed:"已結案",paused:"暫停"};
+const DATA=[
+{sec:"工作秘書",en:"Work Secretary",badge:"A",legend:true,rows:[
+ {row:"業主書牆",en:"Client Books",books:[
+  {num:"1",t:"好家來",s:"理財・老屋專家",st:"active",color:"bk-dots",h:"h3x",
+   folder:"12TJJpklALouGZHvuwUfcoa4hUJfvwLKx",
+   groups:[
+    {g:"腳本・代營運",items:[
+      {t:"好家來代營運（第八次）",k:"doc",id:"1wWZpdje8_nUIG8jC9ylyOAQELkLN-dELjZUGE7HKRoU",d:"2026-05"},
+      {t:"好家來代營運（第七次）",k:"doc",id:"1gCvcgQ0ApY77UxxHHsXpHlUrISsBtuTjBxOw5qS_6xQ",d:"2026-04"},
+      {t:"好家來代營運（第七次）子玫審核",k:"doc",id:"1kc8Hwz-J5yQo8r4KLGTHWJxruddcuO1xGFNfEs9HdLU",d:"2026-03"},
+      {t:"好家來代營運（第七次）草稿",k:"doc",id:"1TyCqlw2HCnMVMlFEvryEQekcGy4rEMKKffdUdsQelr4",d:"2026-03"},
+      {t:"好家來代營運（第六次）.docx",k:"docx",id:"177nY723k9utQzkEnlh_KF6OvaiSCxTdn",d:"2026-02"},
+      {t:"好家來-腳本",k:"sheet",id:"1DThELd-UiY-2u_qEtOF7G45LaFAWeQ22_tXx3Y7m6gY",d:"2026-01"},
+      {t:"好家來腳本主題分配",k:"doc",id:"1Ysc7eTle9afRg6srGAxzobVnYvwuYFN2q4-EQqPbUyc",d:"2026-03"},
+      {t:"好家來財商課程",k:"doc",id:"12qv-6dKeZn_meku3gl3RaYkMePB-KmPjflMDsLodgXw",d:"2026-03"}
+    ]},
+    {g:"排程",items:[
+      {t:"業主好家來上片排程",k:"sheet",id:"1SR6yUmjIrEge6wdO1QLVK6GncpH_EuAJUMB-buKeZWE",d:"2026-07"}
+    ]},
+    {g:"案例・拆解",items:[
+      {t:"260526 賓賓姊新帳號澄清文",k:"doc",id:"1tFheKpJR1_I5iqSBX_muwRpK8LHG6lYKcObY0vElJc0",d:"2026-05"},
+      {t:"好家來案例逆向複利.docx",k:"docx",id:"1CZVfupPqquIISezXCmMOP0tXbFuO0gJ8",d:"2026-04"},
+      {t:"品牌對決完整拆解（玩美）.docx",k:"docx",id:"17SwIxv1LQBuFKxzntTWTV-hofNGxuKx8",d:"2026-04"},
+      {t:"賓賓姊的消費拆解（玩美）.docx",k:"docx",id:"1uCCT_TgBmNTsE4OWv49w7IRrsrTkZZK8",d:"2026-04"},
+      {t:"普通房東 VS 資產玩家.xlsx",k:"xlsx",id:"1tXBrE5_0T43zZQJHZ8Nn5XKH8SljGTFB",d:"2026-03"}
+    ]},
+    {g:"錄音素材",items:[
+      {t:"260113 家來聊點錢萃取",k:"audio",id:"1VYDIKxx9RgdlataGlpqorr9JpgVdLHOU",d:"2026-01"},
+      {t:"資產玩家的致富狠招",k:"audio",id:"1kzIRLxnaegQR3eYLhOdY7_3m8JYsq1IX",d:"2026-03"},
+      {t:"阿谷分享好家來",k:"audio",id:"1oyvx3rNdFib7OtIZ7033X7To-chPMvM9",d:"2026-03"},
+      {t:"和祥五街生態園道",k:"audio",id:"1xhyo7qc6TSEUhzZkc7USoy2KGhi9y_pH",d:"2026-02"},
+      {t:"和祥五街179號 4",k:"audio",id:"1akMxV7Rlg-Iw9qHQbXzeH2pemGgqcpD_",d:"2026-02"},
+      {t:"和祥五街179號 5",k:"audio",id:"1-JfSiiAmKzBMVe8cihZUfw1SiBO8VYq3",d:"2026-02"},
+      {t:"和祥五街179號 6",k:"audio",id:"1hmwPAxYkvCAiLMwemc3DOK5hofwBTyRg",d:"2026-02"},
+      {t:"新錄音 6",k:"audio",id:"1FV4QcKud4_fTgp2Ar3SxnmViSofbPzpN",d:"2026-03"},
+      {t:"新錄音 238",k:"audio",id:"1Mi9dESIVUPVPg3tX1Ku8LJ7MQlbT3toN",d:"2026-04"}
+    ]},
+    {g:"圖片",items:[
+      {t:"ChatGPT 圖 12:21",k:"img",id:"1iQtfL8zMVeH4Bl-Afo_UfPRihpTnkhct",d:"2026-02"},
+      {t:"ChatGPT 圖 12:21-2",k:"img",id:"1oxVIZ9Xyr54GFY6f5GLtEbK8HmA5kek2",d:"2026-02"},
+      {t:"ChatGPT 圖 12:22",k:"img",id:"1PG8QGtPIDaj5_YxpiSE8i77fOEBlPPjX",d:"2026-02"}
+    ]},
+    {g:"資料夾",items:[
+      {t:"第十次拍攝 260615",k:"folder",id:"1Ni_aaiZEQ7YhhdUohVgSFTTUm71S4Zjg"},
+      {t:"第九次拍攝 260511",k:"folder",id:"1BoqzpOi4poiqPw6N_p-pTGLBz7WhnN_D"},
+      {t:"賓賓姊急救",k:"folder",id:"1S7RcKMMGmL_Wfw0Y0LoU5h3DPGyenh5I"},
+      {t:"好家來限時動態",k:"folder",id:"1CopMnb0KpCykMMBlXmD_AObZEsvEKs1C"},
+      {t:"拆解系列參考",k:"folder",id:"1UWm2-_bhjeDj9SJrx8mxU0nxk046UX3l"}
+    ]}
+   ]},
+  {num:"2",t:"蘇昭龍",s:"建築師",st:"active",color:"bk-dots2",h:"h1x",
+   folder:"1k3G5B5E3yvTu-E3b4-NNR1is6r0qQqxY",
+   groups:[
+    {g:"第七次拍攝（最新）",items:[
+      {t:"第七次拍攝腳本 8/5",k:"doc",id:"1PjpdNugFSUhtgh3qqhgGRPwbC5Pf9AUYj1BnHsY35eM",d:"2026-08"},
+      {t:"第七次拍攝腳本 8/5－剪輯師",k:"doc",id:"1e0FJr9pdy_kVkW2dyPWQN_-r8QlSiXVLj1MPWZ6CpvI",d:"2026-08"},
+      {t:"第七次拍攝腳本 8/5－子玫審核",k:"doc",id:"1BSMLgeB7FNjLvWem_rSJ5DQf3Cl8hWhAfv1-IScUFUc",d:"2026-08"}
+    ]},
+    {g:"第六次拍攝",items:[
+      {t:"第六次拍攝腳本 7/8",k:"doc",id:"1SiYc5i190C_pxlFvbjNBfWjaBZV-Ga2qukav9RZGG98",d:"2026-07"},
+      {t:"第六次拍攝腳本 7/8－剪輯師",k:"doc",id:"1fLFtX1_u_ZOdO4Lpxt8B12nu6GPT20WwkP_E8a-rsys",d:"2026-07"},
+      {t:"第六次拍攝腳本－子玫審核",k:"doc",id:"18KueTMNuTYCSLoAMto_PU0CCjizBy7WeIHpERoqih6M",d:"2026-06"},
+      {t:"第六次拍攝腳本",k:"doc",id:"1MDMLbyHvTJiU-2VNWK1Eq5EqpCisgv3ShNN7PQHAR5w",d:"2026-06"},
+      {t:"第六次拍攝腳本（6/1 版）",k:"doc",id:"1GhLRRbBfWxAOCYVD5cmeOChQ_SjaUJiNoCqgatTq22s",d:"2026-06"}
+    ]},
+    {g:"第三・四次拍攝",items:[
+      {t:"第四次拍攝腳本",k:"doc",id:"1v9_IO0ykJ_OOim1YLLuU7CwAa_dN7Lt1WqL5q3dyU0Q",d:"2026-06"},
+      {t:"第四次拍攝腳本－子玫審核",k:"doc",id:"1ARXmlJhZS-PwKpncyP8x5R4VHt0AT9bv6Yb2LwdDzmc",d:"2026-05"},
+      {t:"第四次拍攝腳本－副本",k:"doc",id:"1rQzWEksSU4Nj03813I0n3SvNP6gkmUbVzDBtDP20D4o",d:"2026-05"},
+      {t:"第三次拍攝腳本",k:"doc",id:"12CNHTBmK-oQY2u9RoY8tpwZzbbzbEE8xpSfqQ8EJE5I",d:"2026-05"},
+      {t:"第三次拍攝腳本－剪輯師",k:"doc",id:"14G-hNl0YptRNVeSZ6f_3iiDtnG0vihmE8blVEj79IEQ",d:"2026-04"},
+      {t:"第三次拍攝腳本 0418-0420.docx",k:"docx",id:"16t4DMgCyZKYI3A2FHGAoUn7krra3vS5i",d:"2026-04"}
+    ]},
+    {g:"第二次拍攝",items:[
+      {t:"第二次拍攝腳本（0327）",k:"doc",id:"16mWjwRCCM-tMnhZfiUrdHoLtJAom3VtYgdiZl6dhj9s",d:"2026-04"},
+      {t:"第二次拍攝腳本",k:"doc",id:"10O7mgaPrL3b_-Q8LrWclEEVrtOrP6ilwSkGqFCkIKMs",d:"2026-03"},
+      {t:"第二次拍攝腳本（0327）剪輯師",k:"doc",id:"1EL4uFPBrqSTDF1s2moEqIfwUNmYM_UVEvx4QSrPlnd4",d:"2026-04"},
+      {t:"第二次拍攝腳本（0327）.pdf",k:"pdf",id:"1iHX05gKUWODmNJtBBNOd2IwKlamuVabv",d:"2026-03"},
+      {t:"第二次拍攝腳本（0326）.pdf",k:"pdf",id:"1nM0A8ug8DNe1E6yz8ox_6QNMROGJib1m",d:"2026-03"},
+      {t:"第二次拍攝腳本（31支）.pdf",k:"pdf",id:"169clS0eSdw7ARP7DHWomUtNRF-oYDhGS",d:"2026-03"}
+    ]},
+    {g:"系統・工具",items:[
+      {t:"蘇昭龍腳本系統",k:"sheet",id:"1DeLLtIcgHp1i6wOK7MZw9cvGMnblbTDzX25WApgfHLc",d:"2026-04"},
+      {t:"n8n 腳本自動化 System Prompt.docx",k:"docx",id:"1Vzm4gvliDsK2NtAnDF34erDpgAHcTFYj",d:"2026-04"},
+      {t:"永和企劃題材整理",k:"sheet",id:"1nMz5w3ta3s6V_vO81-kU0IjMSO_FOUx2K7BlAnpPe5Q",d:"2026-03"}
+    ]},
+    {g:"素材",items:[
+      {t:"永和大事記.jpg",k:"img",id:"1N1psMi3lTiqS3EMOsQ-LWjou-WKul5zL",d:"2026-04"},
+      {t:"4/15 第三次腳本討論（錄音）",k:"audio",id:"1dOE1WbEet8F5CNLwONctjFZLobKnPJq1",d:"2026-04"},
+      {t:"素材資料夾",k:"folder",id:"1pp18AGJAgYzu87o0OzXctJrXKpWC9ENP"},
+      {t:"洞察報告",k:"folder",id:"1ZUk2aqA02G9ozIty44DmD8CQO-qDUnKS"}
+    ]}
+   ]},
+  {num:"3",t:"劉家驎",s:"抽脂醫美",st:"active",color:"bk-dots",h:"h2x",
+   folder:"1NkgixuAByrDrGnyb0VFnTAeQBcsNjeg3",
+   groups:[
+    {g:"腳本",items:[
+      {t:"第三次拍攝腳本（8/21）",k:"doc",id:"1wdi4AOdpauZRjeG6Jr-mvOndTe0zJ2QyVPjLEcneTnI",d:"2026-08"},
+      {t:"13 支腳本 20260709 final",k:"doc",id:"1ahzaIPLoxxJnSh0nJvmqG0HAL_4fWwaY786ssVtoffs",d:"2026-07"},
+      {t:"第二次拍攝腳本（7/15）子玫討論（舊）",k:"doc",id:"1B2WOieBp1Ni8Ky3e49El2NA-Kp3bDpZwYkgKluay4AU",d:"2026-07"}
+    ]},
+    {g:"萃取・素材",items:[
+      {t:"第二次萃取 20260617",k:"doc",id:"1-hgGiBMksn6GwijPJHZwLXLPuJCp9p6C7QQXWYSMWuM",d:"2026-07"},
+      {t:"IMG_0864.MOV（拍攝影片）",k:"video",id:"1VEL44Q8qJ7C_YH-ZluDb--Y_O7AvoSIC",d:"2026-06"},
+      {t:"第二次拍攝",k:"folder",id:"1MRMxJdh6ctW1VAboGqq11yZLDwDUGXeM"},
+      {t:"第一次拍攝 260617",k:"folder",id:"1u62nivhrrBOaCBIYKpKL4jp_qDnLct3-"}
+    ]}
+   ]},
+  {num:"4",t:"劉芷伊",s:"牙醫",st:"paused",color:"bk-blue",h:"h4x",
+   folder:"1aWcvUx-bh8FWt77sKqMQ_damJ3hSNqlF",
+   groups:[
+    {g:"腳本",items:[
+      {t:"第一次拍攝腳本",k:"doc",id:"15rxY9728snz9Hdz4xaR59oJicd1GfTm8QBjNaNF10hI",d:"2026-07"},
+      {t:"第一次拍攝腳本－子玫討論",k:"doc",id:"1ZemDz5kmsEj8jACYuSHm1W_9FDvKtWZcWctEYX8Pl0U",d:"2026-07"},
+      {t:"陶瓷貼片不翻車：怎麼跟醫師有效溝通",k:"doc",id:"1FsRa9VLPIqexrKGLuMJJ6c45o5_S-zdkC_MiZWiZL-U",d:"2026-06"}
+    ]},
+    {g:"萃取・素材",items:[
+      {t:"劉醫師 IP 萃取會議紀錄",k:"doc",id:"1jLuFhQB2GXh5RlKZgBHFzzKsT0BxjqggWbXr3fHhOYU",d:"2026-06"},
+      {t:"第一次萃取 260611",k:"folder",id:"1xoX4V8xMqLeqwzZPnos7U0r9xCvrs9f9"},
+      {t:"客戶體驗 LINE 回覆",k:"folder",id:"1KC3ZsE67FRaWT84ZflgFCb4FAA6DG0Yd"}
+    ]}
+   ]},
+  {num:"5",t:"巧藍舒芙亞",s:"粉刺皮膚管理",st:"active",color:"bk-dots2",h:"h3x",
+   folder:"1zf6oqRL34rMT-OWdMXM7f39rxzyZ6v-4",
+   groups:[
+    {g:"腳本",items:[
+      {t:"第二次拍攝腳本 8/14－雨群審核",k:"doc",id:"1bAvXKjpq8GMi6u_2sHEAxSNiIYFnvz_OI4VUKWgEZkA",d:"2026-07"},
+      {t:"第一次拍攝腳本",k:"doc",id:"1C5G1Wf2dNYkXy0aDAGmh2-C48TV2oxVo8WFP7SaNPN0",d:"2026-08"},
+      {t:"第一次拍攝腳本－剪輯師",k:"doc",id:"1jP3Jl5yNVsACJL72DBloorQPEpej2JE52EP8grWwDaI",d:"2026-07"},
+      {t:"第一次拍攝腳本－子玫討論",k:"doc",id:"1X3So-eT3iAqJk5K3JizXNPJsNEw0ra9bnyKbE2YmKtM",d:"2026-07"}
+    ]},
+    {g:"知識・素材",items:[
+      {t:"五種常見膚況對照（粉刺・皮脂管絲・白頭・黑頭・痘痘）",k:"doc",id:"1xS9X-Anbq_KVxeBJ6Rsh6ayZ8e6H9luNKmEtOKZ6IJE",d:"2026-07"},
+      {t:"業主提供素材",k:"folder",id:"1YOlY80qwlG2XMAZrSgPGBEYL4G51F4Gv"},
+      {t:"業主頻道合作前截圖",k:"folder",id:"1SIwSVrVbKn0ZoWM9_nQGlY3FU1lzuxTu"},
+      {t:"第一次萃取 260618",k:"folder",id:"1tLqWDaiw4hSMJAoZGnMWOkmjclIkhiiC"}
+    ]}
+   ]},
+  {num:"6",t:"邱柏偉",s:"房仲",st:"closed",color:"bk-stripe",h:"h2x",
+   folder:"1g8qEhpLe_1itNOWy2A5tkD5uLnmQ-Yys",
+   groups:[
+    {g:"代營運腳本",items:[
+      {t:"小邱學長代營運（第六次）",k:"doc",id:"1urfuP6kQQHBIfjRoNo_vvzyTzWm9zoY_RmWFZ2rdqjU",d:"2026-05"},
+      {t:"小邱學長代營運（第五次）",k:"doc",id:"1pnNDRHyfofO7SgTPz5ytUaFKAHL_BFf1HNEGy3ioNyY",d:"2026-04"},
+      {t:"小邱學長代營運（第五次）剪輯師",k:"doc",id:"1uhl2UqnDkVW482Yb-grP3gRkCD0_pUc1TZeqFIBHms4",d:"2026-04"},
+      {t:"小邱學長代營運（第五次）子玫確認",k:"doc",id:"1mu_BMYZrOpSp5Z74h3PjBFE4U31NfwUO_9ghpxqUyig",d:"2026-03"}
+    ]}
+   ]},
+  {num:"7",t:"皮老闆",s:"自在森林雞蛋農場",st:"closed",color:"bk-stripe2",h:"h4x",
+   folder:"1NqAa0xvTbQeZpNVW_VpDm7WerKtzHEDX",
+   groups:[
+    {g:"腳本・上片",items:[
+      {t:"自在森林上片",k:"sheet",id:"1PUkIqvuM2uGvhE4nMVbv9dojj-JGpSS9QyIlasypTCY",d:"2026-03"},
+      {t:"自在森林雞蛋農場－腳本",k:"sheet",id:"1Y9C-UgnVUOygveZfpFxWqYw_EvI0Xxva7AC5gxomMBI",d:"2026-01"},
+      {t:"自在森林雞蛋農場－腳本（原）",k:"sheet",id:"1el9ME_5FkC6dpEaVB9cJ6K8UEezzCHjGGI3uvMkjS6g",d:"2026-01"}
+    ]}
+   ]},
+  {num:"8",t:"買菜找嘉恩",s:"生鮮電商",st:"closed",color:"bk-stripe",h:"h4x",
+   folder:"1Z1Mp1YHwOto7btdWVrII-GALY5kx_-qE",
+   groups:[
+    {g:"腳本",items:[
+      {t:"買菜找嘉恩－腳本",k:"sheet",id:"18JI6rz7K9r2bE_2Ap0QYfhhx2rMUIPciQQyJfx7WsZw",d:"2026-01"}
+    ]}
+   ]},
+  {num:"9",t:"學藝鼓掌",s:"才藝補習班",st:"closed",color:"bk-stripe2",h:"h2x",
+   folder:"1gGEyoVmKC8ey4JLhChKiH8dgq7s5exYN",
+   groups:[
+    {g:"影片",items:[
+      {t:"學藝鼓掌在做什麼",k:"video",id:"1j84qoQDRXoGsDZQKc1EWR7Rvu3l9HvRz",d:"2026-03"},
+      {t:"混齡班難帶？那是你沒找對才藝老師",k:"video",id:"1GRXpJ7cz9-7QDAaNrf6SPiGYhjpwMKIP",d:"2026-03"},
+      {t:"小孩犯錯是最好的教育機會",k:"video",id:"1Inpp0xnSv_IQVnQog1FgP4CbIeXYkMWt",d:"2026-03"},
+      {t:"小朋友居然會做遙控車？",k:"video",id:"12E5XSwbAO2HZHM0kAgtIjPAh1hLHDmer",d:"2026-02"},
+      {t:"安親班創新教育",k:"video",id:"11HfWOEgO5LFLssZ6Bi2mhBFDoicMzmHH",d:"2026-02"},
+      {t:"原來才藝老師要受訓100小時",k:"video",id:"1nc2CnNU4HToMGCWNjngRjR6spEIVPyBD",d:"2026-02"}
+    ]}
+   ]}
+ ]},
+ {row:"工作資料",en:"Work Library",books:[
+  {num:"企",t:"企劃工具箱",s:"流程・範本・內訓",color:"bk-plain-y",h:"h1x",
+   folder:"1aFYbrSXoo5IMZ3iC7AOyW5moSCje3Thb",
+   groups:[
+    {g:"工具・流程",items:[
+      {t:"玩美趨勢 企劃工作流程.pdf",k:"pdf",id:"1M9YMJomu6GgUVnqygrpT8JfrmRMYOAQE",d:"2026-06"},
+      {t:"客戶內容產線總資料庫",k:"sheet",id:"1bhAio8vNgJnNam23-aWH3ZbVBEwgQGDLN-_iYa6Y1OA",d:"2026-07"},
+      {t:"修正紀錄 範本.xlsx",k:"xlsx",id:"1x0nRbihNCvAysjZLo7TAQERYsGOJCKFR",d:"2026-06"},
+      {t:"拍攝放棄同意書.pdf",k:"pdf",id:"1SvnTBVBnQRSE2XqJtC9JYx6OvxX_Bzx3",d:"2026-05"},
+      {t:"助教培訓手冊.docx",k:"docx",id:"1M6w2KpgJZInS2AuyGXCUM3GT1K4aXKZq",d:"2026-05"},
+      {t:"雨群短影音 AI 架構教學.docx",k:"docx",id:"1kOoMmOir8XVaEhWEfPSsbpRmqaH3S3nG",d:"2026-05"},
+      {t:"雨群石牌拍攝腳本",k:"doc",id:"18mP-CmyXg4CvwRqJfd9Q1FbTOt2JA51T60WyGP7WqTE",d:"2026-03"}
+    ]},
+    {g:"開案簡報",items:[
+      {t:"開案會議 六個月合作藍圖 業主版 v3.pptx",k:"pptx",id:"15Uq0QwmANy1BxX0uWc1WaWO3H1GFVfZF",d:"2026-08"},
+      {t:"開案會議 六個月合作藍圖 業主版 v2.pptx",k:"pptx",id:"1Bl6QTCJBJ5NnK0v3JxIfaXxfctzQEl5u",d:"2026-07"}
+    ]},
+    {g:"排程・審核",items:[
+      {t:"影片審核管理",k:"sheet",id:"1wfApvrfjkitq638yJuK74OY_lM-bOP6DBB8j_9zcsHA",d:"2026-08"},
+      {t:"好家來 5-11 待匯入.csv",k:"csv",id:"1kL6yYrzAc1MbntGW3xCWxFipO8-8m3pI",d:"2026-05"}
+    ]},
+    {g:"資料夾",items:[
+      {t:"企劃亮點",k:"folder",id:"144s9uqJW3DORovSOxu6PRaXLayClecSL"},
+      {t:"業主上片排排程",k:"folder",id:"1qtfBOIrXpyvIFIy2zgi12GRdKqGNMt4O"},
+      {t:"260629 玩美職員大會 企劃內訓",k:"folder",id:"1btydkAaqKYhz-XcG4qvltFDpwm58596q"},
+      {t:"美美作業",k:"folder",id:"1DyNk4fsh_-tGgfuiFRGQ4JYky35JhUP1"},
+      {t:"拍攝毛片",k:"folder",id:"1LYYAJX5Os3hQ1o0hHopdGXiZtSqDsBjC"},
+      {t:"251217 房仲拍攝練習",k:"folder",id:"1UI4WmOG90d25f1iPcyHN8JgV_w1QR3ev"},
+      {t:"大奶張",k:"folder",id:"15-LmD1Nvmn51Syh_KeoTXbXJvdmG1qvy"},
+      {t:"20260417 會議－短影音節奏重點",k:"folder",id:"1OPHMXRyKrTydQuOR4pHluKW87Jn9Un8T"}
+    ]}
+   ]},
+  {num:"介",t:"客戶介紹",s:"提案・說明",color:"bk-plain-c",h:"h2x",
+   folder:"1iNX-CWM2EAU9F3cWkPEnLBuapIdKFDNC",
+   groups:[
+    {g:"內容",items:[
+      {t:"玩美提案－關關 11406.pptx",k:"pptx",id:"18XwLqomIa-lOYm37kHSDcXC8aKtJnV27",d:"2026-01"},
+      {t:"26-1-12 瘋理財說明－1（錄音）",k:"audio",id:"1C9zKIZwDx0b1EEggEnEU1xXM-5SPR7q7",d:"2026-01"},
+      {t:"26-1-12 瘋理財說明－2（錄音）",k:"audio",id:"1FoB2ETz8JB5JMnMqPDpw6gJYFn9-2J2B",d:"2026-01"}
+    ]}
+   ]},
+  {num:"提",t:"提案簡報",s:"Sales Kit",color:"bk-plain-y",h:"h1x",
+   folder:"1X0LQvAigE4p8IvcPmo6h15iUeHfq-e9c",
+   groups:[
+    {g:"內容",items:[
+      {t:"玩美趨勢－短影音合作 sales kit.pdf",k:"pdf",id:"1ddmAJlMAJBSi8GTbXcr6ErltdfNtEed7",d:"2026-03"},
+      {t:"玩美提案－關關 260312.pptx",k:"pptx",id:"1Kya-wcSOpGRIe35-oghwNv839zUyp9Bb",d:"2026-03"},
+      {t:"玩美案例 1.pptx",k:"pptx",id:"12PSjORK4a9fK1pciJnSKgB4bu5B55Elu",d:"2026-03"},
+      {t:"玩美談件 ppt1.pptx",k:"pptx",id:"1TN8k9EX1uhOzGDxxJrU8qVvCGO3fN8VS",d:"2026-03"},
+      {t:"代操 20250326－16支.pdf",k:"pdf",id:"1H1-XVo2QDKjuiJeHU1qLem2ExkDpTJ2J",d:"2026-03"},
+      {t:"代操 20250821－16支.docx",k:"docx",id:"1L3mDwJx2aT72OxMkHlSt3UOQw2j4oxaD",d:"2026-03"}
+    ]}
+   ]},
+  {num:"案",t:"玩美業主案例",s:"最新案例集",color:"bk-plain-c",h:"h3x",
+   folder:"13Szg_-HZgLOFfPqG3C8Bd5bgg3zdHh0J",
+   groups:[
+    {g:"內容",items:[
+      {t:"玩美案例 0807.pptx（最新）",k:"pptx",id:"1x4h19VpFQMvK5mKHiATwknWu6D8E8_NB",d:"2026-08"},
+      {t:"玩美案例 0726.pptx",k:"pptx",id:"1Uqum_7wxcRVPd7cW7iP7wTLTj-vrVbRG",d:"2026-07"},
+      {t:"玩美案例 1.pptx",k:"pptx",id:"1R0d-zd0NVBQ9kcvIBOCgZ6GKGJSjGzJo",d:"2026-03"},
+      {t:"玩美談件 ppt1.pptx",k:"pptx",id:"1uiPlmNpzAUmRC2D0umHdvHgUCVXGCuQ3",d:"2026-03"},
+      {t:"短影音合作 sales kit.pdf",k:"pdf",id:"1lRArFx0_gN8lFPLpKG7iOsl5GZ1VV4zg",d:"2026-03"}
+    ]}
+   ]},
+  {num:"課",t:"職訓班課本",s:"短影音變現",color:"bk-plain-y",h:"h2x",
+   folder:"1bE3Go1LpVcPkNO62yEMpQX4TI44JxNqO",
+   groups:[
+    {g:"內容",items:[
+      {t:"短影音職人變現力（筆記）",k:"doc",id:"1V3kLIfTlYM7n9PbBg0V595CR6JRfrkBiXQs-bm66eWE",d:"2026-01"},
+      {t:"課本掃描照片（50+ 張，開資料夾瀏覽）",k:"folder",id:"1bE3Go1LpVcPkNO62yEMpQX4TI44JxNqO"}
+    ]}
+   ]},
+  {num:"社",t:"行銷社群排程",s:"IG・Threads",color:"bk-plain-c",h:"h4x",
+   folder:"1o8MrmY8Ma6xA78dq6ILV6vuMJAjM4RmE",
+   groups:[
+    {g:"內容",items:[
+      {t:"玩美行銷社群排程",k:"sheet",id:"1qLUvWjIxk5vvgWRfmS7tZNXftHifQM5WeHf_4zlFk5M",d:"2026-01"},
+      {t:"長篇文",k:"doc",id:"1U9u3ZUrDJKd3f-lGKdw0fLHJafC7J16RbU_QLmCG6mA",d:"2026-01"},
+      {t:"行銷脆文",k:"slide",id:"1NBItCW9ehJEj6zbzao4KG7gJdXcpfBV-WAQxnRmruVQ",d:"2025-12"},
+      {t:"剪輯師軌道－自在森林.mov",k:"video",id:"1Jw_wyx2_DXp-u4zwM7mcKfvbomQGnWaJ",d:"2026-01"},
+      {t:"IG",k:"folder",id:"1GWN-xkMppI6a_DTUIuD3Vbc7pnpZiwoz"},
+      {t:"Threads",k:"folder",id:"1QJOS7PIRMUIWwbuZ95f6Jfnf6icPTFDz"}
+    ]}
+   ]},
+  {num:"帳",t:"報帳",s:"月度紀錄",color:"bk-plain-y",h:"h4x",
+   folder:"1zsy0_iPZQRzIdYgQOmJT61s4x32XxcLN",
+   groups:[
+    {g:"內容",items:[
+      {t:"月度報帳紀錄.xlsx",k:"xlsx",id:"1rit5FO65QTjVcc16ZZJb_RepHZwkOIoZ",d:"2026-06"}
+    ]}
+   ]},
+  {num:"回",t:"回饋・截圖",s:"賓賓姊・鳳梨",color:"bk-plain-c",h:"h4x",
+   folder:"1xQ2IdKApbqtvlqx9Uv440QsoEKtGW_Un",
+   groups:[
+    {g:"資料夾",items:[
+      {t:"賓賓姊 feedback",k:"folder",id:"1XJ_IGXth0zjGi39MZaxagNKJo8QvSf81"},
+      {t:"鳳梨網友留言截圖",k:"folder",id:"1Dc5Yoto86EeykT6XymhudWP7f_eniW0M"},
+      {t:"剪映字型",k:"folder",id:"1HAnP56jSxfhuIwrLOT7lC4TBVY8RHa3y"}
+    ]}
+   ]}
+ ]},
+ {row:"散頁文件盒",en:"Loose Papers",books:[
+  {num:"覽",t:"營運總覽",s:"看板・排行榜",color:"bk-plain-c",h:"h2x",
+   folder:"1BU31AsSdZPpOz56e7bJl8XsBpirh8ura",
+   groups:[
+    {g:"內容",items:[
+      {t:"客戶產線看板",k:"sheet",id:"1-6xuF3Irx-E9wh66nW050-oKk9lSDsqHMnLQgsGi8lo",d:"2026-06"},
+      {t:"業主重點介紹",k:"sheet",id:"1SJmLM63EXZwjQb_Ov5b2dRGQ00l152WgxfJ-a-kaM-s",d:"2026-03"},
+      {t:"玩美 2025 年度爆款排行榜.xlsx",k:"xlsx",id:"1WkOcf5VHpilew3b7se1fWweQSEtUCtGl",d:"2025-12"},
+      {t:"251203 玩美提案簡報調整進度",k:"sheet",id:"1rRB1BkuwiOlGCQznMBSe7f0fXQwutii4dL70f0cgjaI",d:"2026-03"}
+    ]}
+   ]},
+  {num:"IP",t:"IP 企劃範本",s:"規劃書・問答集",color:"bk-plain-y",h:"h4x",
+   folder:"1xQ2IdKApbqtvlqx9Uv440QsoEKtGW_Un",
+   groups:[
+    {g:"內容",items:[
+      {t:"個人 IP 品牌規劃書框架",k:"doc",id:"1BMPxur2dRCp2FBsTfdZovKebLp__Gbca4rbvAVdUdx8",d:"2026-01"},
+      {t:"客人 IP 規劃書",k:"sheet",id:"1iOMtvm-a2weSAtixGZR7oUT17K3xipYt36SINADRoJk",d:"2026-01"},
+      {t:"短影音企劃｜業主萃取問答集",k:"doc",id:"1dmO94JfVZ76zFBW_rlTfjVWTWKbMc6OTgDiE7hr92EM",d:"2026-01"},
+      {t:"251215 企劃練習：房仲",k:"doc",id:"17xDJT8jZlZG1s4mGNR3Em0nNBxNKakjYen6RrYha5Ig",d:"2025-12"},
+      {t:"251202 了解企劃工作流程－美美心得",k:"doc",id:"1rD4TzxAX9n_nEmgg_26skg0NfQEc9_kiycmjPuwuQtA",d:"2025-12"}
+    ]}
+   ]},
+  {num:"雜",t:"其他文件",s:"教學・通告單",color:"bk-plain-c",h:"h4x",
+   folder:"1xQ2IdKApbqtvlqx9Uv440QsoEKtGW_Un",
+   groups:[
+    {g:"內容",items:[
+      {t:"短影音 AI 工作流程教學.pdf",k:"pdf",id:"1lPvDDbxT6m4RKVc7acd5zpDs9KaiM8Gd",d:"2026-07"},
+      {t:"073 Bennise R1 通告單.docx",k:"docx",id:"1v9catGb1keHc3TA1r51jkdjVuUhkofYr",d:"2026-01"},
+      {t:"071 Vannise 短影音企劃、腳本.xlsx",k:"xlsx",id:"1pEMb3fohokqbrIt0Er-CltsNzYJ5s-bw",d:"2025-12"}
+    ]}
+   ]}
+ ]}
+]},
+{sec:"生活秘書",en:"Life Secretary",badge:"B",placeholder:true,
+ folder:"17pKUPh0RBmGYexy-BQmE2wC7PNlKIfBx"},
+{sec:"接案秘書",en:"Freelance Secretary",badge:"C",placeholder:true,
+ folder:"1YGvP8EVZkcDtXvnhRI8fspBT1FN_mx3M"},
+{sec:"自媒體秘書",en:"Media Secretary",badge:"D",placeholder:true,
+ folder:"1qw1vyJw18QSvwymCEdTyI8snvSj54CHU"}
+];
+
+/* ============ 工具 ============ */
+function viewUrl(it){
+  if(it.k==="doc")   return "https://docs.google.com/document/d/"+it.id+"/edit";
+  if(it.k==="sheet") return "https://docs.google.com/spreadsheets/d/"+it.id+"/edit";
+  if(it.k==="slide") return "https://docs.google.com/presentation/d/"+it.id+"/edit";
+  if(it.k==="folder")return "https://drive.google.com/drive/folders/"+it.id;
+  return "https://drive.google.com/file/d/"+it.id+"/view";
+}
+function previewUrl(it){
+  if(it.k==="doc")   return "https://docs.google.com/document/d/"+it.id+"/preview";
+  if(it.k==="sheet") return "https://docs.google.com/spreadsheets/d/"+it.id+"/preview";
+  if(it.k==="slide") return "https://docs.google.com/presentation/d/"+it.id+"/preview";
+  if(it.k==="folder")return null;
+  return "https://drive.google.com/file/d/"+it.id+"/preview";
+}
+const ICON={doc:["文","ico-doc"],sheet:["表","ico-sheet"],slide:["簡","ico-slide"],
+  pdf:["P","ico-pdf"],docx:["W","ico-file"],xlsx:["X","ico-sheet"],pptx:["簡","ico-slide"],
+  csv:["C","ico-sheet"],audio:["♪","ico-audio"],video:["▶","ico-video"],
+  img:["圖","ico-img"],folder:["夾","ico-folder"]};
+
+/* ============ 釘選（瀏覽器記憶，失敗就退回本次記憶） ============ */
+let pins=[];
+let canStore=false;
+try{
+  const test="__lemon_test__";
+  localStorage.setItem(test,"1");localStorage.removeItem(test);
+  canStore=true;
+  pins=JSON.parse(localStorage.getItem("lemonPins")||"[]");
+}catch(e){pins=[]}
+function savePins(){
+  if(canStore){try{localStorage.setItem("lemonPins",JSON.stringify(pins))}catch(e){}}
+}
+function isPinned(id){return pins.includes(id)}
+function togglePin(id){
+  if(isPinned(id))pins=pins.filter(p=>p!==id);
+  else pins.push(id);
+  savePins();renderPins();refreshPinIcons();
+}
+
+/* ============ 全檔案索引 ============ */
+const ALL=[];
+DATA.forEach(sec=>{
+  if(!sec.rows)return;
+  sec.rows.forEach(r=>r.books.forEach(b=>b.groups.forEach(g=>g.items.forEach(it=>{
+    ALL.push({it,book:b.t,row:r.row,sec:sec.sec});
+  }))));
+});
+function findById(id){return ALL.find(r=>r.it.id===id)}
+
+/* ============ 畫書牆 ============ */
+const shelvesEl=document.getElementById("shelves");
+DATA.forEach((sec,si)=>{
+  const head=document.createElement("div");head.className="sec-head";
+  head.innerHTML='<span class="badge">'+sec.badge+'</span><div><div class="zh">'+sec.sec+'</div><div class="en">'+sec.en+'</div></div>';
+  shelvesEl.appendChild(head);
+
+  if(sec.placeholder){
+    const s=document.createElement("section");s.className="shelf";
+    const row=document.createElement("div");row.className="shelf-row ghost-row";
+    for(let i=0;i<3;i++){
+      const g=document.createElement("div");
+      g.className="book "+["h2x","h4x","h3x"][i];
+      row.appendChild(g);
+    }
+    const note=document.createElement("div");note.className="ghost-note";note.textContent="籌 備 中 …";
+    row.appendChild(note);
+    s.appendChild(row);
+    const board=document.createElement("div");board.className="shelf-board";
+    s.appendChild(board);
+    shelvesEl.appendChild(s);
+    return;
+  }
+
+  if(sec.legend){
+    const lg=document.createElement("div");lg.className="legend";
+    lg.innerHTML=
+      '<span><i class="sw bk-dots"></i>點點＝進行中</span>'+
+      '<span><i class="sw bk-stripe"></i>條紋＝已結案</span>'+
+      '<span><i class="sw bk-blue"></i>素面藍＝暫停</span>'+
+      '<span><i class="sw bk-plain-y"></i>素面黃系＝資料工具書</span>';
+    shelvesEl.appendChild(lg);
+  }
+
+  sec.rows.forEach(r=>{
+    const s=document.createElement("section");s.className="shelf";
+    s.innerHTML='<div class="shelf-label"><span class="zh">'+r.row+'</span><span class="en">'+r.en+'</span></div>';
+    const row=document.createElement("div");row.className="shelf-row";
+    r.books.forEach(b=>{
+      const btn=document.createElement("button");
+      btn.className="book "+b.color+" "+b.h;
+      const vt=[...b.t].join("<br>");
+      let sub=[...b.s];
+      if(sub.length>6)sub=sub.slice(0,6).concat(["…"]);
+      btn.innerHTML='<span class="num">'+b.num+'</span><span class="t"><span>'+vt+'</span></span><span class="s">'+sub.join("<br>")+'</span>';
+      btn.addEventListener("click",()=>openBook(sec,r,b));
+      row.appendChild(btn);
+    });
+    s.appendChild(row);
+    const board=document.createElement("div");board.className="shelf-board";
+    s.appendChild(board);
+    shelvesEl.appendChild(s);
+  });
+});
+
+/* ============ 開書 ============ */
+const overlay=document.getElementById("overlay");
+function openBook(sec,r,b){
+  document.getElementById("bpKicker").textContent=sec.sec+" · "+r.row;
+  document.getElementById("bpTitle").textContent=b.t;
+  document.getElementById("bpSub").textContent=b.s;
+  const stEl=document.getElementById("bpSt");
+  if(b.st){stEl.textContent=STATUS[b.st];stEl.style.display="inline-block"}
+  else stEl.style.display="none";
+  document.getElementById("bpDrive").href="https://drive.google.com/drive/folders/"+b.folder;
+  const body=document.getElementById("bpBody");body.innerHTML="";
+  let any=false;
+  b.groups.forEach(g=>{
+    if(!g.items.length)return;any=true;
+    const gd=document.createElement("div");gd.className="group";
+    gd.innerHTML='<div class="group-name">'+g.g+'</div>';
+    g.items.forEach(it=>gd.appendChild(makeItem(it)));
+    body.appendChild(gd);
+  });
+  if(!any)body.innerHTML='<div class="empty-note">這本書目前還是空的，之後有資料會放進來。</div>';
+  overlay.classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function makeItem(it,ctx){
+  const el=document.createElement("button");el.className="item";el.dataset.fid=it.id;
+  const ic=ICON[it.k]||["檔","ico-file"];
+  el.innerHTML='<span class="ico '+ic[1]+'">'+ic[0]+'</span>'+
+    '<span class="meta"><span class="n">'+it.t+'</span>'+
+    (ctx?'<span class="d">'+ctx+'</span>':(it.d?'<span class="d">'+it.d+'</span>':''))+
+    '</span>'+
+    '<span class="pin'+(isPinned(it.id)?" on":"")+'" role="button" title="釘選">'+(isPinned(it.id)?"★":"☆")+'</span>'+
+    '<span class="go">'+(it.k==="folder"?"開啟 ↗":"閱讀 ›")+'</span>';
+  el.addEventListener("click",()=>openItem(it));
+  el.querySelector(".pin").addEventListener("click",e=>{
+    e.stopPropagation();togglePin(it.id);
+  });
+  return el;
+}
+document.getElementById("bpClose").addEventListener("click",closeBook);
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeBook()});
+function closeBook(){overlay.classList.remove("show");document.body.style.overflow=""}
+
+/* ============ 釘選區 ============ */
+function renderPins(){
+  const box=document.getElementById("pinsBox"),body=document.getElementById("pinsBody");
+  body.innerHTML="";
+  const rows=pins.map(findById).filter(Boolean);
+  if(!rows.length){box.classList.remove("show");return}
+  rows.forEach(r=>body.appendChild(makeItem(r.it,"《"+r.book+"》・"+r.sec)));
+  box.classList.add("show");
+}
+function refreshPinIcons(){
+  document.querySelectorAll(".item").forEach(el=>{
+    const p=el.querySelector(".pin");if(!p)return;
+    const on=isPinned(el.dataset.fid);
+    p.classList.toggle("on",on);p.textContent=on?"★":"☆";
+  });
+}
+renderPins();
+
+/* ============ 閱讀器 ============ */
+const viewer=document.getElementById("viewer"),vFrame=document.getElementById("vFrame");
+function openItem(it){
+  const pv=previewUrl(it);
+  if(!pv){window.open(viewUrl(it),"_blank");return}
+  document.getElementById("vTitle").textContent=it.t;
+  document.getElementById("vOpen").href=viewUrl(it);
+  vFrame.src=pv;
+  viewer.classList.add("show");
+}
+document.getElementById("vBack").addEventListener("click",()=>{
+  viewer.classList.remove("show");vFrame.src="about:blank";
+});
+
+/* ============ 搜尋 ============ */
+const sBox=document.getElementById("searchBox"),sRes=document.getElementById("searchResults");
+sBox.addEventListener("input",()=>{
+  const q=sBox.value.trim().toLowerCase();
+  if(!q){sRes.classList.remove("show");sRes.innerHTML="";return}
+  const hits=ALL.filter(r=>(r.it.t+" "+r.book+" "+r.row+" "+r.sec).toLowerCase().includes(q)).slice(0,20);
+  sRes.innerHTML='<div class="sr-head">找到 '+hits.length+' 筆</div>';
+  hits.forEach(r=>sRes.appendChild(makeItem(r.it,"《"+r.book+"》・"+r.sec)));
+  sRes.classList.add("show");
+});
+</script>
+</body>
+</html>
