@@ -257,6 +257,60 @@ main{max-width:820px;margin:0 auto;padding:22px 14px 60px}
   box-shadow:0 2px 6px rgba(80,70,20,.2);
 }
 .bp-body{overflow-y:auto;padding:10px 16px 30px;-webkit-overflow-scrolling:touch}
+/* 導讀/目錄 分頁籤 */
+.bp-tabs{display:flex;gap:8px;padding:12px 16px 0}
+.bp-tabs button{
+  flex:1;border:none;border-radius:999px;padding:9px 0;
+  font-family:inherit;font-size:13px;font-weight:700;letter-spacing:3px;
+  background:var(--cream);color:var(--ink-soft);cursor:pointer;
+}
+.bp-tabs button.on{background:var(--ink);color:var(--yellow)}
+/* 導讀頁 */
+.brief{padding-top:4px}
+.brief .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.brief .chip{
+  font-size:12px;letter-spacing:1px;font-weight:700;
+  background:var(--yellow);border-radius:999px;padding:5px 12px;
+  box-shadow:0 1px 3px rgba(80,70,20,.15);
+}
+.brief .chip.alt{background:var(--blue);color:#fff}
+.brief .chip.soft{background:var(--cream)}
+.brief h3{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:3px;color:var(--ink-soft);
+  margin:18px 0 8px;
+}
+.brief h3::after{content:"";flex:1;height:1px;background:rgba(217,163,43,.45)}
+.brief p{font-size:14px;line-height:1.75;margin-bottom:8px}
+.brief .card{
+  background:var(--white);border-radius:12px;padding:12px 14px;margin-bottom:8px;
+  box-shadow:0 1px 4px rgba(80,70,20,.10);font-size:14px;line-height:1.7;
+}
+.brief ul{margin:0;padding-left:18px}
+.brief li{font-size:13.5px;line-height:1.7;margin-bottom:4px}
+.brief .tl{list-style:none;padding-left:6px}
+.brief .tl li{
+  position:relative;padding-left:18px;margin-bottom:6px;
+}
+.brief .tl li::before{
+  content:"";position:absolute;left:0;top:8px;
+  width:8px;height:8px;border-radius:50%;background:var(--yellow-dark);
+}
+.brief details{
+  background:var(--white);border-radius:12px;margin-bottom:8px;
+  box-shadow:0 1px 4px rgba(80,70,20,.10);overflow:hidden;
+}
+.brief summary{
+  padding:11px 14px;font-size:13.5px;font-weight:700;letter-spacing:1px;
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+}
+.brief summary::before{content:"▸";color:var(--yellow-dark);transition:transform .15s}
+.brief details[open] summary::before{transform:rotate(90deg)}
+.brief details .inner{padding:0 14px 12px}
+.brief table{width:100%;border-collapse:collapse;font-size:12.5px}
+.brief td{padding:4px 6px;border-bottom:1px solid rgba(217,163,43,.18);vertical-align:top;line-height:1.5}
+.brief td:first-child{white-space:nowrap;color:var(--ink-soft);width:52px}
+.brief .warn{background:#FBF3DC;border-left:4px solid var(--yellow-dark);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;margin-bottom:8px}
 .group{margin-top:16px}
 .group-name{
   display:flex;align-items:center;gap:8px;
@@ -378,6 +432,10 @@ footer .mark{font-size:13px;letter-spacing:2px;margin-bottom:4px}
       <div class="sub"><span id="bpSub"></span><span class="st-badge" id="bpSt" style="display:none"></span></div>
       <a class="drive-link" id="bpDrive" href="#" target="_blank" rel="noopener">📂 在 Google Drive 開啟整本</a>
       <button class="bp-close" id="bpClose">✕</button>
+    </div>
+    <div class="bp-tabs" id="bpTabs" style="display:none">
+      <button id="tabBrief" class="on">導讀</button>
+      <button id="tabFiles">資料目錄</button>
     </div>
     <div class="bp-body" id="bpBody"></div>
   </div>
@@ -716,6 +774,134 @@ const DATA=[
  folder:"1qw1vyJw18QSvwymCEdTyI8snvSj54CHU"}
 ];
 
+/* ============ 業主導讀頁（快照日期：2026-08-08，來源：Drive 文件彙整） ============ */
+const BRIEFS={
+"好家來":`
+<div class="chips"><span class="chip">賓賓姊</span><span class="chip">家來聊點錢</span><span class="chip alt">理財×老屋活化</span><span class="chip soft">Porsche哥</span><span class="chip soft">資產3000萬分眾</span></div>
+<h3>人設定位</h3>
+<div class="card">台中在地「理財×老屋活化」品牌，主打<b>「有房沒錢」</b>痛點。賓賓姊＝25年財稅／資金調度出身的資產操盤手（金句「有錢人是玩錢，不是存錢」），Porsche哥＝7年1000萬滾5000萬的實證者。受眾：蛋白區老屋房東、有房無現金的長輩、想幫二代付房貸的家長，以資產3000萬做分眾線。語氣：藏鏡人發問＋專家犀利拆解、數據反轉認知。</div>
+<h3>行銷規劃</h3>
+<div class="card">雙軌漏斗：前端用「品牌對決／消費拆解」拉流量建權威 → 中端用台中真實房產案例（潭子、太平、南屯、龍井、大里）導入包租代管「銀行出錢、我們出力、你出房子」→ 後端收斂到 3980 財商課＋高資產一對一陪跑。業配融入：Porsche哥獨立主講、OS情景劇（「我去一下廁所」梗）、留言關鍵字（資產／繼承／3980）導私訊。</div>
+<h3>合作時間軸</h3>
+<ul class="tl">
+<li>1/29　課程導購批次拍攝（10支）</li>
+<li>第七次拍攝 20支｜定調分眾策略、開「家來聊點錢」新頻道</li>
+<li>第八次拍攝 20支＋5支OS版｜品牌對決／消費拆解／房產案例三系列成形</li>
+<li>5/25 舊帳號遭 Meta 停用 → 5/31 第一次重開 → 7/8 現行帳號重開</li>
+<li>現況：第9梯排播中（已排到 8/15）、第10梯 19支剪完待審核</li>
+<li>下一步：台中第10次拍攝 20支｜⚠ 合約到10月，可能不續</li>
+</ul>
+<h3>拍過的題材庫</h3>
+<details><summary>四大系列題材（點開看）</summary><div class="inner"><ul>
+<li><b>品牌對決</b>：麥當勞vs肯德基、星巴克全球vs統一、Apple vs Samsung、NVIDIA vs AMD、LVMH vs Hermès、Nike vs adidas、Netflix vs Disney+、賓士vsBMW、富邦vs國泰、台積電vs三星、蝦皮vsPChome（第10梯待審）</li>
+<li><b>消費拆解</b>：喝星巴克能賺錢、買iPhone還能賺錢、追劇也能賺錢、養賓士能賺錢（＝「喜歡什麼就當什麼的股東」）</li>
+<li><b>房產案例</b>：潭子1間房長出3間、太平兄弟繼承透天各領1.5萬、南屯空2年虧96萬、龍井月租每坪1100、大里第一間現金流＝第二間頭期</li>
+<li><b>理財觀念/AI</b>：理財型房貸、46倍槓桿、回本8年變4年、好市多黃金、杜拜買房、ETF評分表、n8n選股、300美金AI理專、鮑爾I don't know</li>
+</ul></div></details>
+<h3>上片紀錄</h3>
+<details><summary>現行帳號（7/8 起）</summary><div class="inner"><table>
+<tr><td>7/8</td><td>我的帳號被Meta停用了（聲明片）</td></tr><tr><td>7/9</td><td>Netflix追劇也能賺錢？</td></tr><tr><td>7/11</td><td>買iPhone還能賺錢？</td></tr><tr><td>7/14</td><td>喝星巴克能賺錢？</td></tr><tr><td>7/16</td><td>養賓士還能賺錢？</td></tr><tr><td>7/18</td><td>富邦金控VS國泰金控</td></tr><tr><td>7/21</td><td>全球星巴克VS統一星巴克</td></tr><tr><td>7/23</td><td>雀巢星巴克</td></tr><tr><td>7/25</td><td>Nvidia vs AMD</td></tr><tr><td>7/28</td><td>Disney vs Netflix</td></tr><tr><td>7/29</td><td>Nike vs adidas</td></tr><tr><td>7/30</td><td>Apple vs Samsung</td></tr><tr><td>7/31</td><td>全球最賺錢的好市多不在美國</td></tr><tr><td>8/1</td><td>台灣最大建商不在股市</td></tr><tr><td>8/2</td><td>麥當勞vs肯德基</td></tr><tr><td>8/3</td><td>台積電VS三星代工</td></tr><tr><td>8/4</td><td>ChatGPT是小學生在用的</td></tr><tr><td>8/5</td><td>AI時代不用讀書</td></tr><tr><td>8/6</td><td>黃仁勳90%的人都用錯AI</td></tr><tr><td>8/7</td><td>AI給你本益比還是本夢比</td></tr><tr><td>8/8</td><td>問AI哪檔股票可以買（安排中）</td></tr><tr><td>8/9-8/15</td><td>賺4700萬的書、n8n選股、ETF評分表、ETF AI機器人、AI理專、品牌商業模式、一句提示詞拆財報（安排中）</td></tr>
+</table></div></details>
+<details><summary>第一次重開帳號（5/31-8/1，重上舊片＋新梯共50支）</summary><div class="inner"><p style="font-size:13px">5/31-8/1 幾乎每日上片，混排 5、6、7、9 梯：會計師做帳、繼承房、收租vs複利、黃仁勳AI、陶朱隱園、杜拜買房、理財型房貸、6萬×6萬、賓賓姐很難相處、牙齒怪、香港保險、水電工⋯（完整明細在「業主好家來上片排程」表）</p></div></details>
+<details><summary>舊帳號（3/6-6/2，30支，5/25 遭停用）</summary><div class="inner"><table>
+<tr><td>3/6</td><td>一樣是老屋回本慢一倍</td></tr><tr><td>3/7</td><td>普通房東ＶＳ資產玩家（投廣）</td></tr><tr><td>3/8</td><td>繼承一間房卻背上一輩子房貸</td></tr><tr><td>3/11</td><td>10億買陶朱隱園！</td></tr><tr><td>3/14</td><td>房產投資沒人敢說的真話（投廣）</td></tr><tr><td>3/18</td><td>用房子養小孩還能免稅？</td></tr><tr><td>3/21</td><td>理財型房貸80%的秘密（投廣）</td></tr><tr><td>3/25</td><td>不要盲目跟風點位</td></tr><tr><td>3/28</td><td>買房可以被動等增值嗎</td></tr><tr><td>3/31</td><td>銀行理專不會告訴你的事</td></tr><tr><td>4/5</td><td>會計師『做』帳的真相</td></tr><tr><td>4/9</td><td>鮑爾7次 I don't know</td></tr><tr><td>4/13</td><td>6萬X6萬等於多少</td></tr><tr><td>4/16</td><td>只知道還房貸小心窮一輩子</td></tr><tr><td>4/19</td><td>讓房子幫你賺錢</td></tr><tr><td>4/22</td><td>怎麼合夥不吵架</td></tr><tr><td>4/27</td><td>收租vs複利（投廣）</td></tr><tr><td>4/28</td><td>會不會理財10年差9倍</td></tr><tr><td>5/5</td><td>房租10萬不用自己掏錢（投廣）</td></tr><tr><td>5/8</td><td>千萬不要去好市多買黃金</td></tr><tr><td>5/9</td><td>30歲三千萬做對4件事</td></tr><tr><td>5/12</td><td>有錢人不讓二代管錢（投廣）</td></tr><tr><td>5/14</td><td>千萬別在杜拜買房</td></tr><tr><td>5/15</td><td>吃頓飯噴掉50萬</td></tr><tr><td>5/18</td><td>賓賓姊喜歡牙齒怪</td></tr><tr><td>5/21</td><td>跟風0050不如主動式ETF</td></tr><tr><td>5/24</td><td>木頭也能保值</td></tr><tr><td>5/27</td><td>理財型房貸眉角</td></tr><tr><td>5/30</td><td>惡性房貸循環90%踩雷</td></tr><tr><td>6/2</td><td>千萬富翁致富的秘密</td></tr>
+</table></div></details>
+<h3>待確認</h3>
+<div class="warn">① 賓賓姊／敏郁姐對外名稱要統一　② 課程價格文件矛盾（台幣3980 vs 美金3980）　③ 南屯案例數字不一（標題96萬、內文164萬）　④ 第10梯19支已剪完但全部待審核、無排播日　⑤ 合約10月到期續約要談</div>`,
+
+"蘇昭龍":`
+<div class="chips"><span class="chip">阿龍建築師</span><span class="chip alt">永和17年</span><span class="chip">議員初選</span><span class="chip soft">技術問政</span><span class="chip soft">AI政見</span></div>
+<h3>人設定位</h3>
+<div class="card">永和執業17年建築師，現投入國民黨永和區議員初選（4搶1）。人設＝<b>「跟著建築師一起解決問題」</b>：拿101防震、7-11無障礙、三峽廚餘廠等實績，把民眾日常抱怨用建築專業破解。受眾：永和在地居民、通勤族、購屋都更族、年輕父母。語氣：台式聊天、藏鏡人吐槽對話、專業白話化＋幽默哏（筆勒舞、工地空耳）。</div>
+<h3>行銷規劃</h3>
+<div class="card">三階段演進：<b>初期</b>（2-3次拍攝）永和懷舊＋美食建立在地認同 → <b>中期</b>（4-6次）建築專業＋房產政策，引流回事務所 → <b>現在</b>（第7次起）競選內容：實績背書＋AI政見具體化（AI算都更、AI育兒APP、智慧交通）。腳本留「自由分享」空間讓阿龍即興，另有腳本系統表自動產生版本、企劃題材庫存哏。</div>
+<h3>合作時間軸</h3>
+<ul class="tl">
+<li>3/27　第二次拍攝｜永和在地＋美食</li>
+<li>4/18＋4/20　第三次拍攝 17支｜永和深度在地題</li>
+<li>5/22　第四次拍攝 9支＋1 MV｜個人故事＋建築專業</li>
+<li>7/8　第六次拍攝 10支｜開店法規＋房產政策（6/12 拍、6/30 收尾）</li>
+<li>8/5　第七次拍攝 9支｜競選＋AI政見主軸</li>
+<li>現況：第六梯11支已全數審核通過（8/3）｜⚠ 續約待談，第六次可能是最後一次</li>
+</ul>
+<h3>拍過的題材庫</h3>
+<details><summary>六大方向題材（點開看）</summary><div class="inner"><ul>
+<li><b>都更／補助</b>：頂溪公辦都更400億、大陳社區70年都更、電梯補助340萬、老宅延壽960萬、公寓修繕20萬</li>
+<li><b>建築專業</b>：101防震、陶朱隱園、防煙垂壁、鐵門迴轉半徑、建築師vs室設、Prada鷹架、兩廳院、新青安2.0（5230口訣）</li>
+<li><b>永和懷舊</b>：溫蒂漢堡、老戲院、花園城市7公園、麥當勞爆炸案、身分證分校、路名繞口令、永和豆漿由來</li>
+<li><b>在地美食</b>：和美冰果室、大陳年糕、南川麵館、福泉豆花</li>
+<li><b>個人故事</b>：差點當歌手、籃球校隊、當憲兵、差點從20樓掉下去</li>
+<li><b>競選／AI</b>：競選總部開箱三振舞、AI算都更、AI育兒APP、中正橋AI智慧交通、水溝蓋、循環經濟</li>
+</ul><p style="font-size:12.5px;color:#A79F7E">待拍題庫：竹聯幫起源、韓國街、免費公車F路線、龜叟什錦麵⋯</p></div></details>
+<h3>上片／審核紀錄</h3>
+<div class="card" style="font-size:13.5px">此業主無獨立排播表，以下為審核通過紀錄：<br>5/4　第2梯6支（身分證分校、宗教博物館、太平洋百貨⋯）✅<br>5/7　3-1~3-9（電梯補助、憲兵、頂溪都更⋯）✅<br>5/13　3-10~3-17 永和老店系列＋競選-4 ✅<br>6/3　競選主題曲MV「向前衝」第二版 ✅<br>6/21　5-2~5-10（陶朱隱園、淡江大橋、AI取代建築師⋯）✅<br>8/3　6-1~6-11 全數 ✅</div>
+<h3>待確認</h3>
+<div class="warn">① 第1、5次拍攝的腳本不在資料夾裡，時間軸缺兩塊　② 年資口徑不一（住永和17年vs25年）　③ 腳本系統表裡AI生成內容史實互相矛盾＋混入測試資料，建議清理　④ 頻道同時做事務所引流＋競選宣傳，比重要跟業主確認；競選內容建議做選罷法合規檢查</div>`,
+
+"劉家驎":`
+<div class="chips"><span class="chip">珍奶劉 🧋</span><span class="chip">老劉院長</span><span class="chip alt">抽脂・自體脂肪豐胸</span><span class="chip soft">欣莘時尚美學</span><span class="chip soft">珍奶＝真奶</span></div>
+<h3>人設定位</h3>
+<div class="card"><b>「珍奶劉」</b>：用珍珠奶茶當標籤——「珍奶」諧音「真奶」貫穿全人設，影片常拿珍奶入鏡、CTA收尾喝珍奶，觀眾直接叫他珍奶劉，延伸「50嵐珍奶盲喝」等企劃。醫師形象走<b>評估型</b>：「不是你想做什麼，是你適合做什麼」。受眾：想瘦身又想補胸的女性（含45kg以下極瘦族＝他的技術強項）。語氣：專業但親切幽默、快問快答。</div>
+<h3>行銷規劃</h3>
+<div class="card">不引戰「假體PK自體」、不做小眾市場，鎖定最大族群（想瘦又想補的女性）。主打「精準體雕」勝過瘦瘦針（無法指定部位）與運動（消不掉馬鞍肉）。變裝片抓流量＋見證片建信任（「客戶說比我們自己說更有說服力」）。<b>法規紅線</b>：避開絕對療效用語、術前術後對比照有嚴格限制、見證需同意書。</div>
+<h3>合作時間軸</h3>
+<ul class="tl">
+<li>第一次拍攝｜完成7支（其中3支要重拍）</li>
+<li>6/17　第二次萃取會議｜自體脂肪vs假體、技術優勢、行銷切角</li>
+<li>7/9　13支腳本定稿</li>
+<li>7/15　第二次拍攝｜欣莘長安門市 12:00-18:00</li>
+<li>8/21　第三次拍攝（預定）｜含 50嵐珍奶盲喝企劃 🧋</li>
+</ul>
+<h3>拍過的題材庫</h3>
+<details><summary>七大方向題材（點開看）</summary><div class="inner"><ul>
+<li><b>變裝流量片</b>：我來教你拍照、Watching her、PONG、123! come girl、羽球、4個集合、運動小姐、知性女人</li>
+<li><b>衛教破迷思</b>：太瘦不能做自體脂肪？40kg可以豐胸嗎、恢復期多久、會不會痛、傷口明顯嗎</li>
+<li><b>醫師美學</b>：什麼胸型最漂亮（水滴型、下55上45黃金比例）、一秒分辨真奶假奶（I型vsY型乳溝）、脂肪其實很珍貴</li>
+<li><b>見證訪談</b>：客戶前後對比、總監Apple「生小孩和豐胸哪個可怕」、小皮見證</li>
+<li><b>診所日常</b>：高壓氧艙《醫美醫生沒看診時在幹嘛》</li>
+<li><b>方案優勢</b>：15萬抽脂＋豐胸！？</li>
+<li><b>珍奶娛樂</b>：50嵐珍奶盲喝（8/21 拍）</li>
+</ul></div></details>
+<h3>上片／審核紀錄</h3>
+<div class="card" style="font-size:13.5px">尚未進入排播（無上架日期）。審核狀態：<br>7/16　第一梯 1-1~1-7（抽脂力氣大、Jennie vs 張元瑛、李多慧、醫生被詐騙600萬⋯）✅ 已通過<br>8/4　第二梯 2-1、2-4 ✅ 已通過；<b>其餘11支待審核</b>（變裝×4、見證×2、高壓氧、15萬方案、瘦瘦女、胸型×2）</div>
+<h3>待確認</h3>
+<div class="warn">① 名字用字：文件混用「劉家麟／劉家驎」　② 「15萬抽脂＋豐胸」價格宣稱要院長確認拆分＋留意醫療廣告法規　③ 8/21 第三拍腳本我只讀到開頭，完整企劃要再同步　④ 見證片記得收客戶同意書　⑤ 第一次萃取／拍攝紀錄不在資料夾</div>`,
+
+"巧藍舒芙亞":`
+<div class="chips"><span class="chip">逆齡闆娘巧藍</span><span class="chip alt">皮膚管理好閨蜜</span><span class="chip">80後創零代</span><span class="chip soft">30萬→7家分店</span><span class="chip soft">KPI＝預約</span></div>
+<h3>人設定位</h3>
+<div class="card">舒芙亞肌膚管理創辦人，一句話定位<b>「皮膚管理的好鄰居／好閨蜜」</b>，帳號「逆齡闆娘巧藍」（qiaolan.care）。把複雜皮膚問題用生活比喻講懂（清粉刺是大掃除、保養像吃中藥）：真實、敢講、不推銷。受眾：雙北＋桃園青埔有粉刺／痘痘／毛孔困擾、猶豫要不要做臉的人。</div>
+<h3>行銷規劃</h3>
+<div class="card">三階段：先信專業 → 再喜歡人 → 最後記住故事。內容比例 <b>60% 搜尋流量（皮膚知識）／30% 品牌信任／10% 生活人設</b>。腳本公式：TA問題→打破迷思→巧藍觀點→可執行建議→引導預約，每支自問「看完會不會更願意預約」。變現：短影音→私訊→LINE官方→預約→課程→保養品回購。<b>法規紅線</b>：化粧品法不得宣稱醫療效能，禁「消除／根治／永久」、避免前後對比暗示療效。</div>
+<h3>合作時間軸</h3>
+<ul class="tl">
+<li>6/18　第一次萃取</li>
+<li>7/13＋7/21　第一次拍攝 16支｜舒芙亞士林店</li>
+<li>7/31-8/7　第一梯 16支全數審核通過 ✅</li>
+<li>8/14　第二次拍攝 16支（預定）｜醫美診所＋公司＋巧藍的家</li>
+<li>現況：待排播上架（規劃 FB＋IG 雙平台、晚上8點檔）</li>
+</ul>
+<h3>拍過的題材庫</h3>
+<details><summary>一拍 16支（全數過審）</summary><div class="inner"><ul>
+<li>幫Sandy做臉的美容師姊姊／跟Sandy一樣滿臉痘痘第一步</li>
+<li>粉刺系列：每天洗臉還是長、可以自己擠嗎、皮膚乾更要清、清完毛孔會變大嗎、粉刺vs皮脂管絲、粉刺vs痘痘、幾歲開始清、多久清一次</li>
+<li>觀念：做臉是智商稅嗎、沒化妝也要卸妝、正確保養順序</li>
+<li>爛臉系列：行為 part1／part2、吃什麼會爛臉</li>
+<li>產品：每天/每週/每月保養品、膚況對產品</li>
+<li>創業故事：我姐借我30萬我就創業了</li>
+</ul></div></details>
+<details><summary>二拍 16支（8/14 拍攝）</summary><div class="inner"><ul>
+<li>醫美醫師系列×2：老闆娘敢不敢當場測皮膚、做臉還是醫美第一步就選錯</li>
+<li>投資自己：45歲花錢投資自己的5件事、美容師一年花44.2萬變美</li>
+<li>品牌信任：把20年前主管請回來當教育總監、美容師一直在上課、零經驗學美容</li>
+<li>老公系列×5：異性容忍度、默契快問快答、讀嘴形、壞習慣容忍、我眼中的巧藍</li>
+<li>見證：財務長做臉11年、從客人變財務長</li>
+<li>其他：男生需要做臉嗎、員工集體離職後學會當老闆</li>
+</ul></div></details>
+<h3>待確認</h3>
+<div class="warn">① 資歷口徑不一：11年／18年／20年三種說法要統一　② 發布頻率未定案（週三六 vs 週一三六）　③ 中英文名（巧藍？Apple？）Bio未定　④ 多處待巧藍補內容：酸類建議、Sandy合照素材、創業舊照、愛用品清單　⑤ 醫美醫師人選與檔期未確定</div>`
+};
+
 /* ============ 工具 ============ */
 function viewUrl(it){
   if(it.k==="doc")   return "https://docs.google.com/document/d/"+it.id+"/edit";
@@ -831,15 +1017,35 @@ function openBook(sec,r,b){
   else stEl.style.display="none";
   document.getElementById("bpDrive").href="https://drive.google.com/drive/folders/"+b.folder;
   const body=document.getElementById("bpBody");body.innerHTML="";
+
+  const brief=BRIEFS[b.t];
+  const tabs=document.getElementById("bpTabs");
+  const briefDiv=document.createElement("div");briefDiv.className="brief";
+  const filesDiv=document.createElement("div");
+
   let any=false;
   b.groups.forEach(g=>{
     if(!g.items.length)return;any=true;
     const gd=document.createElement("div");gd.className="group";
     gd.innerHTML='<div class="group-name">'+g.g+'</div>';
     g.items.forEach(it=>gd.appendChild(makeItem(it)));
-    body.appendChild(gd);
+    filesDiv.appendChild(gd);
   });
-  if(!any)body.innerHTML='<div class="empty-note">這本書目前還是空的，之後有資料會放進來。</div>';
+  if(!any)filesDiv.innerHTML='<div class="empty-note">這本書目前還是空的，之後有資料會放進來。</div>';
+
+  if(brief){
+    briefDiv.innerHTML=brief+'<p style="font-size:11px;color:#B5AE8F;letter-spacing:1px;margin-top:14px">導讀快照：2026-08-08 由文件彙整，內容更新請告訴 Claude</p>';
+    body.appendChild(briefDiv);body.appendChild(filesDiv);
+    filesDiv.style.display="none";
+    tabs.style.display="flex";
+    const tb=document.getElementById("tabBrief"),tf=document.getElementById("tabFiles");
+    tb.classList.add("on");tf.classList.remove("on");
+    tb.onclick=()=>{briefDiv.style.display="";filesDiv.style.display="none";tb.classList.add("on");tf.classList.remove("on")};
+    tf.onclick=()=>{briefDiv.style.display="none";filesDiv.style.display="";tf.classList.add("on");tb.classList.remove("on")};
+  }else{
+    tabs.style.display="none";
+    body.appendChild(filesDiv);
+  }
   overlay.classList.add("show");
   document.body.style.overflow="hidden";
 }
